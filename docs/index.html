@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impossible Travel Detector</title>
+<meta name="description" content="Flags logins that are too far apart to be the same person, like New York and then Tokyo thirty minutes later.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#e7ece6;--sage2:#d5e2d9;--ink:#16382c;--soft:#48645a;--line:#8fbfa9;--blue:#dde6ee;--blue-line:#c3d1de;--mint:#93f2c6;--red:#a83a2b;--serif:Newsreader,Georgia,serif;--mono:"Fragment Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--sage);color:var(--ink);font:14px/1.75 var(--mono)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sage) 90%,transparent);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.brand{font:500 20px var(--serif);text-decoration:none}
+nav{display:flex;gap:28px;font-size:13px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.pill{background:var(--mint);border-radius:99px;padding:8px 18px;font-size:13px;text-decoration:none;white-space:nowrap}
+.pill:hover{background:#7ce5b5}
+.hero{position:relative;overflow:hidden;padding:44px 0 88px;text-align:center}
+#waves{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative}
+.ticket{width:min(300px,100%);margin:0 auto 34px;background:#f1f4ef;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.ticket-top{background:var(--sage2);padding:12px 18px;display:flex;justify-content:space-between;font-size:13px}
+.ticket-top b{color:var(--red);font-weight:400}
+.leg{padding:16px 18px 0;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.leg span{font:24px var(--serif)}
+.leg time{color:var(--soft);font-size:13px}
+.ticket dl{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0;border-top:1px solid var(--sage2)}
+.ticket dl div{padding:12px 18px 14px}.ticket dl div+div{border-left:1px solid var(--sage2)}
+dt{color:var(--soft);font-size:12px}dd{margin:0;font:20px var(--serif)}
+h1{font-size:clamp(38px,5.6vw,64px)}
+.hero p{max-width:54ch;margin:20px auto 0;color:var(--soft)}
+section{padding:72px 0}
+h2{font-size:clamp(30px,3.6vw,42px)}
+.lead{max-width:62ch;color:var(--soft);margin:14px 0 32px}
+.panel{background:var(--blue);border:1px solid var(--blue-line);border-radius:18px;padding:clamp(22px,3.4vw,38px)}
+.try{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:13px;color:var(--soft)}
+select,input[type=number]{font:16px var(--mono);color:var(--ink);background:#f3f6f8;border:1px solid var(--blue-line);border-radius:10px;padding:11px 12px;width:100%}
+.verdict{border-left:1px solid var(--blue-line);padding-left:clamp(20px,4vw,48px)}
+.verdict h3{font-size:36px}.verdict.bad h3{color:var(--red)}
+.verdict p{margin:12px 0 0}
+.alerts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:0;list-style:none}
+.alerts li{background:var(--blue);border:1px solid var(--blue-line);border-radius:18px;padding:24px}
+.alerts h3{font-size:24px;margin:2px 0 18px}
+.alerts .who{color:var(--soft);font-size:13px}
+.alerts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.alerts dd{font:14px/1.75 var(--mono);text-align:right}
+.alerts .fast{color:var(--red)}
+.green{background:var(--sage2)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin:36px 0 0}
+.rules h3{font-size:23px;margin-bottom:8px}.rules p{margin:0;color:var(--soft);max-width:48ch}
+pre{overflow:auto;background:#0c2119;color:#d8efe3;border-radius:14px;padding:20px 22px;margin:36px 0 0;font:13px/1.8 var(--mono)}
+footer{padding:36px 0 48px;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:800px){nav{display:none}.try,.rules{grid-template-columns:1fr}.alerts{grid-template-columns:1fr}.verdict{border-left:0;border-top:1px solid var(--blue-line);padding:24px 0 0}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top">Impossible Travel</a>
+  <nav aria-label="Sections"><a href="#try">Try it</a><a href="#sample">Sample log</a><a href="#how">How it works</a></nav>
+  <a class="pill" href="https://github.com/v-bajpai/impossible-travel">View code</a>
+</div></header>
+<main id="top">
+  <div class="hero">
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="ticket">
+        <div class="ticket-top"><span>Same account</span><b>Flagged</b></div>
+        <div class="leg"><span>New York</span><time>12:00 UTC</time></div>
+        <div class="leg"><span>Tokyo</span><time>12:30 UTC</time></div>
+        <dl><div><dt>Distance</dt><dd id="t-km">10,852 km</dd></div><div><dt>Speed needed</dt><dd id="t-speed">21,703 km/h</dd></div></dl>
+      </div>
+      <h1>Nobody flies that fast</h1>
+      <p>When one account signs in from two cities faster than any plane could travel, someone else may have the password. This tool finds those logins.</p>
+    </div>
+  </div>
+
+  <section id="try"><div class="wrap">
+    <h2>Try two logins</h2>
+    <p class="lead">Pick where and how far apart they were.</p>
+    <div class="panel try">
+      <form id="form">
+        <label>First login<select id="from"></select></label>
+        <label>Second login<select id="to"></select></label>
+        <label>Minutes between them<input id="gap" type="number" min="0" max="10000" step="1" value="30" inputmode="numeric"></label>
+      </form>
+      <div class="verdict" id="verdict" aria-live="polite"><h3></h3><p></p></div>
+    </div>
+  </div></section>
+
+  <section id="sample"><div class="wrap">
+    <h2>What it finds in the sample log</h2>
+    <p class="lead" id="summary">Loading results.</p>
+    <ul class="alerts" id="alerts"></ul>
+  </div></section>
+
+  <section id="how" class="green"><div class="wrap">
+    <h2>How it decides</h2>
+    <div class="rules">
+      <div><h3>Compare each login with the last one</h3><p>Logins are grouped by user and sorted by time, so each one is checked against where that person was before.</p></div>
+      <div><h3>Work out the speed</h3><p>The haversine formula gives the distance over the Earth's surface. Divide by the time between logins and you get the speed needed.</p></div>
+      <div><h3>Allow for real flights</h3><p>Anything up to 1,000 km/h passes, so New York to London in eight hours is fine.</p></div>
+      <div><h3>Skip the usual false alarms</h3><p>Moves under 100 km are ignored because IP locations are rough. Company VPN addresses can be marked as trusted.</p></div>
+    </div>
+    <pre tabindex="0"><code>git clone https://github.com/v-bajpai/impossible-travel
+cd impossible-travel
+python3 detect.py data/logins.csv --trusted-ip 198.51.100.10</code></pre>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>Built by <a href="https://v-bajpai.github.io">Vedika Bajpai</a>. All logins shown are made up.</span><span>Look inspired by <a href="https://dribbble.com/shots/26314322-Website-for-a-Private-Credit-Marketplace">Zajno's marketplace design</a>.</span></div></footer>
+<script>
+const CITIES={"New York":[40.7128,-74.006],"Newark":[40.7357,-74.1724],"Baltimore":[39.2904,-76.6122],"Chicago":[41.8781,-87.6298],"Los Angeles":[34.0522,-118.2437],"London":[51.5074,-.1278],"Paris":[48.8566,2.3522],"Lagos":[6.5244,3.3792],"Delhi":[28.6139,77.209],"Tokyo":[35.6762,139.6503],"Sydney":[-33.8688,151.2093],"Sao Paulo":[-23.5505,-46.6333]};
+const $=id=>document.getElementById(id), n=x=>Math.round(x).toLocaleString("en-US");
+// Same maths and limits as detector.py
+const MAX_SPEED=1000, MIN_KM=100, R=6371;
+function km(a,b){const r=Math.PI/180,[p,q]=[a[0]*r,b[0]*r];
+  const h=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin((b[1]-a[1])*r/2)**2;
+  return 2*R*Math.asin(Math.sqrt(Math.min(1,h)))}
+const span=m=>m<60?`${n(m)} min`:`${Math.floor(m/60)} h${m%60?` ${n(m%60)} min`:""}`;
+const ny=CITIES["New York"], tk=CITIES.Tokyo;
+$("t-km").textContent=n(km(ny,tk))+" km"; $("t-speed").textContent=n(km(ny,tk)/.5)+" km/h";
+for(const s of ["from","to"]) for(const c in CITIES) $(s).add(new Option(c));
+$("from").value="New York"; $("to").value="Tokyo";
+function check(){
+  const v=$("verdict"),raw=$("gap").value,gap=Number(raw),[h,p]=[v.querySelector("h3"),v.querySelector("p")];
+  v.classList.remove("bad");
+  if(raw===""||!(gap>=0)){h.textContent="Add a time";p.textContent="Enter the minutes between the two logins, 0 or more.";return}
+  const d=km(CITIES[$("from").value],CITIES[$("to").value]);
+  if(d<MIN_KM){h.textContent="Fine";p.textContent=d<1?"Both logins are in the same city.":`They're only ${n(d)} km apart, which is within normal IP location error.`;return}
+  const speed=gap?d/(gap/60):Infinity,bad=speed>MAX_SPEED;
+  v.classList.toggle("bad",bad);
+  h.textContent=bad?"Impossible":"Possible";
+  p.textContent=gap?`${n(d)} km in ${span(gap)} means travelling at ${n(speed)} km/h.${bad?` The fastest allowed trip takes ${span(Math.ceil(d/MAX_SPEED*60))}.`:""}`:`${n(d)} km apart at the same moment.`;
+}
+$("form").addEventListener("input",check); $("form").addEventListener("submit",e=>e.preventDefault()); check();
+
+const el=(t,text,c)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(c)e.className=c;return e};
+fetch("results.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const users=new Set(d.alerts.map(a=>a.user)).size;
+  $("summary").textContent=`${d.logins} made-up logins from ${d.users} people. ${d.alerts.length} alerts on ${users} accounts. When the real owner signs in again from home, that trip back is flagged too.`;
+  for(const a of d.alerts){const li=el("li"),dl=el("dl");
+    li.append(el("span",a.user,"who"),el("h3",`${a.from.city} to ${a.to.city}`),dl);
+    for(const [k,v,c] of [["Distance",n(a.distance_km)+" km"],["Time",span(a.minutes)],["Speed",a.speed_kmh==null?"Same moment":n(a.speed_kmh)+" km/h","fast"]]) dl.append(el("dt",k),el("dd",v,c));
+    $("alerts").append(li)}
+}).catch(()=>{$("summary").textContent="The results didn't load. Refresh the page, or run the command below to see them."});
+
+// Contour lines that pinch in towards the ticket
+function waves(){const c=$("waves"),w=c.clientWidth,h=c.clientHeight,s=Math.min(devicePixelRatio||1,2),x=c.getContext("2d");
+  c.width=w*s;c.height=h*s;x.scale(s,s);x.strokeStyle="#8fbfa9";x.lineWidth=.8;
+  const mid=170,edge=Math.max(0,w/2-150),L=34;
+  for(const dir of [0,1]) for(let i=0;i<L;i++){const t=i/(L-1)*2-1,y0=mid+t*h*.95,y1=mid+t*46;
+    x.globalAlpha=.35+.5*(1-Math.abs(t));x.beginPath();
+    for(let k=0;k<=60;k++){const u=k/60,e=u*u*u*(u*(6*u-15)+10),px=u*edge,py=y0+(y1-y0)*e+Math.sin(u*5+t*2.4)*13*(1-e);
+      x.lineTo(dir?w-px:px,py)}x.stroke()}}
+addEventListener("resize",waves);waves();
+</script>
+</body>
+</html>
