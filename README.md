@@ -4,7 +4,11 @@ Flags logins that are too far apart to be the same person, like New York and the
 
 ![The project page, showing a flagged login from New York to Tokyo](docs/cover.jpg)
 
-[See the demo page](https://v-bajpai.github.io/impossible-travel/)
+**[Open the live page](https://v-bajpai.github.io/impossible-travel/)** to:
+
+- watch a week of logins play out on a 3D globe
+- race a login against a plane between any two of 14 cities
+- check your own log, which is read in your browser and never uploaded
 
 ## Run it
 
@@ -34,7 +38,9 @@ Your own log needs these columns: `time` (ISO 8601), `user`, `ip`, `city`, `lat`
 2. Use the haversine formula to get the distance between each login and the one before it.
 3. Divide by the time between them. If the speed is above the limit, raise an alert.
 
-`detector.py` has the logic and `detect.py` is the command line.
+`detector.py` has the logic and `detect.py` is the command line. The page has its own copy of the rules in `docs/detector.js`, and a test checks that both find the same alerts. That test is skipped if Node.js isn't installed.
+
+The globe in `docs/globe.js` is drawn on a canvas without any libraries. Its land outlines come from [Natural Earth](https://www.naturalearthdata.com/), which is public domain.
 
 ## The sample log
 

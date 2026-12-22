@@ -1,4 +1,6 @@
-"""Write data/logins.csv: a made-up week of logins with known answers.
+"""Write a made-up week of logins with known answers.
+
+It goes to data/ for the command line and docs/ for the web page.
 
 Names are invented and the IPs come from ranges reserved for documentation.
 """
@@ -56,10 +58,11 @@ def main():
     add(2, 17, 40, "diego", "London", VPN)
 
     rows.sort()
-    with open("data/logins.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(["time", "user", "ip", "city", "lat", "lon"])
-        writer.writerows(rows)
+    for path in ("data/logins.csv", "docs/logins.csv"):
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(["time", "user", "ip", "city", "lat", "lon"])
+            writer.writerows(rows)
 
 
 if __name__ == "__main__":

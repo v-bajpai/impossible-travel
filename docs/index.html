@@ -24,86 +24,114 @@ nav{display:flex;gap:28px;font-size:13px}
 nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .pill{background:var(--mint);border-radius:99px;padding:8px 18px;font-size:13px;text-decoration:none;white-space:nowrap}
 .pill:hover{background:#7ce5b5}
-.hero{position:relative;overflow:hidden;padding:44px 0 88px;text-align:center}
+.hero{position:relative;overflow:hidden;padding:20px 0 72px;text-align:center}
+.stage{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) minmax(0,270px);gap:24px;align-items:center;text-align:left}
+.stage canvas,.panel canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}
+.stage canvas{max-width:500px;margin:auto}
+.stage canvas:active,.panel canvas:active{cursor:grabbing}
+.log{background:#f1f4ef;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.log h2{font:13px/1 var(--mono);letter-spacing:0;padding:16px 18px;background:var(--sage2);display:flex;justify-content:space-between}
+.log ol{list-style:none;margin:0;padding:6px 0;height:284px;overflow:auto}
+.entry{width:100%;display:grid;grid-template-columns:auto 1fr;gap:0 12px;padding:6px 18px;font:12px/1.5 var(--mono);text-align:left;background:none;border:0;color:inherit}
+.entry time{color:var(--soft);grid-row:span 2}.entry b{font-weight:400}.entry span,.entry em{grid-column:2;font-style:normal;color:var(--soft)}
+.bad .entry{background:#f3dfd9;cursor:pointer}.bad .entry:hover{background:#efd3cb}.bad .entry *{color:#8f2d20}
+.controls{display:flex;gap:10px;justify-content:center;margin:14px 0 26px}
+button.pill,label.pill{font:13px var(--mono);border:0;color:var(--ink);cursor:pointer}
+.quiet{background:none!important;box-shadow:inset 0 0 0 1px var(--line)}.quiet:hover{background:#f1f4ef!important}
 #waves{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative}
-.ticket{width:min(300px,100%);margin:0 auto 34px;background:#f1f4ef;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.ticket{background:#f1f4ef;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
 .ticket-top{background:var(--sage2);padding:12px 18px;display:flex;justify-content:space-between;font-size:13px}
-.ticket-top b{color:var(--red);font-weight:400}
+.ticket-top b{font-weight:400}.ticket.bad{border-color:#cf9a8f}.ticket.bad .ticket-top{background:#f3dfd9}.ticket.bad .ticket-top b,.ticket.bad #kmh{color:var(--red)}
 .leg{padding:16px 18px 0;display:grid;grid-template-columns:1fr auto;align-items:baseline}
 .leg span{font:24px var(--serif)}
 .leg time{color:var(--soft);font-size:13px}
 .ticket dl{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0;border-top:1px solid var(--sage2)}
 .ticket dl div{padding:12px 18px 14px}.ticket dl div+div{border-left:1px solid var(--sage2)}
-dt{color:var(--soft);font-size:12px}dd{margin:0;font:20px var(--serif)}
+dt{color:var(--soft);font-size:12px}dd{margin:0;font:19px var(--serif);white-space:nowrap}
 h1{font-size:clamp(38px,5.6vw,64px)}
 .hero p{max-width:54ch;margin:20px auto 0;color:var(--soft)}
 section{padding:72px 0}
 h2{font-size:clamp(30px,3.6vw,42px)}
 .lead{max-width:62ch;color:var(--soft);margin:14px 0 32px}
 .panel{background:var(--blue);border:1px solid var(--blue-line);border-radius:18px;padding:clamp(22px,3.4vw,38px)}
-.try{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.try{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
 form{display:grid;gap:18px}
 label{display:grid;gap:6px;font-size:13px;color:var(--soft)}
 select,input[type=number]{font:16px var(--mono);color:var(--ink);background:#f3f6f8;border:1px solid var(--blue-line);border-radius:10px;padding:11px 12px;width:100%}
-.verdict{border-left:1px solid var(--blue-line);padding-left:clamp(20px,4vw,48px)}
+.verdict{border-top:1px solid var(--blue-line);margin-top:26px;padding-top:22px;min-height:190px}
 .verdict h3{font-size:36px}.verdict.bad h3{color:var(--red)}
 .verdict p{margin:12px 0 0}
-.alerts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:0;list-style:none}
-.alerts li{background:var(--blue);border:1px solid var(--blue-line);border-radius:18px;padding:24px}
-.alerts h3{font-size:24px;margin:2px 0 18px}
-.alerts .who{color:var(--soft);font-size:13px}
-.alerts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
-.alerts dd{font:14px/1.75 var(--mono);text-align:right}
-.alerts .fast{color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--soft);margin:14px 0 0}
+.key i{display:inline-block;width:18px;border-top:3px solid var(--ink);vertical-align:middle;margin-right:8px}.key i.r{border-top:3px dotted var(--red)}
+.drop{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.drop.over{outline:2px dashed var(--ink);outline-offset:-10px}
+.drop p{margin:0 0 14px}.drop input[type=text]{font:16px var(--mono);color:var(--ink);background:#f3f6f8;border:1px solid var(--blue-line);border-radius:10px;padding:11px 12px;width:100%}
+.drop code{overflow-wrap:anywhere}#note{margin-top:18px;min-height:1.75em}#note.bad{color:var(--red)}
+#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
 .green{background:var(--sage2)}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin:36px 0 0}
 .rules h3{font-size:23px;margin-bottom:8px}.rules p{margin:0;color:var(--soft);max-width:48ch}
 pre{overflow:auto;background:#0c2119;color:#d8efe3;border-radius:14px;padding:20px 22px;margin:36px 0 0;font:13px/1.8 var(--mono)}
 footer{padding:36px 0 48px;font-size:13px;color:var(--soft)}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
-@media(max-width:800px){nav{display:none}.try,.rules{grid-template-columns:1fr}.alerts{grid-template-columns:1fr}.verdict{border-left:0;border-top:1px solid var(--blue-line);padding:24px 0 0}section{padding:52px 0}}
+@media(max-width:980px){.stage{grid-template-columns:1fr 1fr}.stage .middle{grid-column:1/-1;grid-row:1}}
+@media(max-width:800px){nav{display:none}.stage,.try,.drop,.rules{grid-template-columns:minmax(0,1fr)}.stage .middle{grid-column:auto}.stage .ticket{grid-row:2}.log ol{height:200px}section{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top">Impossible Travel</a>
-  <nav aria-label="Sections"><a href="#try">Try it</a><a href="#sample">Sample log</a><a href="#how">How it works</a></nav>
+  <nav aria-label="Sections"><a href="#try">Race a plane</a><a href="#own">Your log</a><a href="#how">How it works</a></nav>
   <a class="pill" href="https://github.com/v-bajpai/impossible-travel">View code</a>
 </div></header>
 <main id="top">
   <div class="hero">
     <canvas id="waves" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="ticket">
-        <div class="ticket-top"><span>Same account</span><b>Flagged</b></div>
-        <div class="leg"><span>New York</span><time>12:00 UTC</time></div>
-        <div class="leg"><span>Tokyo</span><time>12:30 UTC</time></div>
-        <dl><div><dt>Distance</dt><dd id="t-km">10,852 km</dd></div><div><dt>Speed needed</dt><dd id="t-speed">21,703 km/h</dd></div></dl>
+      <div class="stage">
+        <div class="log"><h2><span>Logins <span id="checked">0</span></span><span>Alerts <span id="alerts">0</span></span></h2><ol id="feed" tabindex="0" aria-label="Login feed, newest first"></ol></div>
+        <div class="middle">
+          <canvas id="globe" role="img" aria-label="Globe showing where each login came from. Impossible trips are drawn in red."></canvas>
+        </div>
+        <div class="ticket" id="ticket">
+          <div class="ticket-top"><span id="who">Loading</span><b id="state"></b></div>
+          <div class="leg"><span id="leg1">First login</span><time id="leg1t"></time></div>
+          <div class="leg"><span id="leg2">Second login</span><time id="leg2t"></time></div>
+          <dl><div><dt>Distance</dt><dd id="km">None</dd></div><div><dt>Speed needed</dt><dd id="kmh">None</dd></div></dl>
+        </div>
       </div>
+      <div class="controls"><button class="pill" id="play" type="button">Pause</button><button class="pill quiet" id="skip" type="button">Skip to the end</button></div>
       <h1>Nobody flies that fast</h1>
-      <p>When one account signs in from two cities faster than any plane could travel, someone else may have the password. This tool finds those logins.</p>
+      <p>When one account signs in from two cities faster than any plane could travel, someone else may have the password. Watch this tool catch it in a week of made-up logins.</p>
     </div>
   </div>
 
   <section id="try"><div class="wrap">
-    <h2>Try two logins</h2>
-    <p class="lead">Pick where and how far apart they were.</p>
+    <h2>Race a login against a plane</h2>
+    <p class="lead">Pick two logins and see how far a plane would get in the same time.</p>
     <div class="panel try">
-      <form id="form">
-        <label>First login<select id="from"></select></label>
-        <label>Second login<select id="to"></select></label>
-        <label>Minutes between them<input id="gap" type="number" min="0" max="10000" step="1" value="30" inputmode="numeric"></label>
-      </form>
-      <div class="verdict" id="verdict" aria-live="polite"><h3></h3><p></p></div>
+      <div>
+        <form id="form">
+          <label>First login<select id="from"></select></label>
+          <label>Second login<select id="to"></select></label>
+          <label>Minutes between them<input id="gap" type="number" min="0" max="10000" step="1" value="30" inputmode="numeric"></label>
+        </form>
+        <div class="verdict" id="verdict" aria-live="polite"><h3></h3><p></p></div>
+      </div>
+      <div><canvas id="race" role="img" aria-label="Globe comparing the login with a plane"></canvas><p class="key"><span><i></i>How far a plane gets</span><span><i class="r"></i>The rest of the trip</span></p></div>
     </div>
   </div></section>
 
-  <section id="sample"><div class="wrap">
-    <h2>What it finds in the sample log</h2>
-    <p class="lead" id="summary">Loading results.</p>
-    <ul class="alerts" id="alerts"></ul>
+  <section id="own"><div class="wrap">
+    <h2>Check your own log</h2>
+    <p class="lead">Your file is checked in your browser and never uploaded.</p>
+    <div class="panel drop" id="drop">
+      <div><p>Drop a CSV here, or choose one. The first line needs these names:</p><p><code>time,user,ip,city,lat,lon</code></p><p><a href="logins.csv" download>Download the sample log</a></p></div>
+      <div><label>Trusted IPs, such as a company VPN<input type="text" id="trusted" placeholder="198.51.100.10" autocomplete="off"></label><br><input type="file" id="file" accept=".csv,text/csv"><label class="pill" for="file" style="display:inline-block">Choose a CSV</label></div>
+      <p id="note" role="status" style="grid-column:1/-1;margin:0"></p>
+    </div>
   </div></section>
 
   <section id="how" class="green"><div class="wrap">
@@ -120,51 +148,6 @@ python3 detect.py data/logins.csv --trusted-ip 198.51.100.10</code></pre>
   </div></section>
 </main>
 <footer><div class="wrap"><span>Built by <a href="https://v-bajpai.github.io">Vedika Bajpai</a>. All logins shown are made up.</span></div></footer>
-<script>
-const CITIES={"New York":[40.7128,-74.006],"Newark":[40.7357,-74.1724],"Baltimore":[39.2904,-76.6122],"Chicago":[41.8781,-87.6298],"Los Angeles":[34.0522,-118.2437],"London":[51.5074,-.1278],"Paris":[48.8566,2.3522],"Lagos":[6.5244,3.3792],"Delhi":[28.6139,77.209],"Tokyo":[35.6762,139.6503],"Sydney":[-33.8688,151.2093],"Sao Paulo":[-23.5505,-46.6333]};
-const $=id=>document.getElementById(id), n=x=>Math.round(x).toLocaleString("en-US");
-// Same maths and limits as detector.py
-const MAX_SPEED=1000, MIN_KM=100, R=6371;
-function km(a,b){const r=Math.PI/180,[p,q]=[a[0]*r,b[0]*r];
-  const h=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin((b[1]-a[1])*r/2)**2;
-  return 2*R*Math.asin(Math.sqrt(Math.min(1,h)))}
-const span=m=>m<60?`${n(m)} min`:`${Math.floor(m/60)} h${m%60?` ${n(m%60)} min`:""}`;
-const ny=CITIES["New York"], tk=CITIES.Tokyo;
-$("t-km").textContent=n(km(ny,tk))+" km"; $("t-speed").textContent=n(km(ny,tk)/.5)+" km/h";
-for(const s of ["from","to"]) for(const c in CITIES) $(s).add(new Option(c));
-$("from").value="New York"; $("to").value="Tokyo";
-function check(){
-  const v=$("verdict"),raw=$("gap").value,gap=Number(raw),[h,p]=[v.querySelector("h3"),v.querySelector("p")];
-  v.classList.remove("bad");
-  if(raw===""||!(gap>=0)){h.textContent="Add a time";p.textContent="Enter the minutes between the two logins, 0 or more.";return}
-  const d=km(CITIES[$("from").value],CITIES[$("to").value]);
-  if(d<MIN_KM){h.textContent="Fine";p.textContent=d<1?"Both logins are in the same city.":`They're only ${n(d)} km apart, which is within normal IP location error.`;return}
-  const speed=gap?d/(gap/60):Infinity,bad=speed>MAX_SPEED;
-  v.classList.toggle("bad",bad);
-  h.textContent=bad?"Impossible":"Possible";
-  p.textContent=gap?`${n(d)} km in ${span(gap)} means travelling at ${n(speed)} km/h.${bad?` The fastest allowed trip takes ${span(Math.ceil(d/MAX_SPEED*60))}.`:""}`:`${n(d)} km apart at the same moment.`;
-}
-$("form").addEventListener("input",check); $("form").addEventListener("submit",e=>e.preventDefault()); check();
-
-const el=(t,text,c)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(c)e.className=c;return e};
-fetch("results.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  const users=new Set(d.alerts.map(a=>a.user)).size;
-  $("summary").textContent=`${d.logins} made-up logins from ${d.users} people. ${d.alerts.length} alerts on ${users} accounts. When the real owner signs in again from home, that trip back is flagged too.`;
-  for(const a of d.alerts){const li=el("li"),dl=el("dl");
-    li.append(el("span",a.user,"who"),el("h3",`${a.from.city} to ${a.to.city}`),dl);
-    for(const [k,v,c] of [["Distance",n(a.distance_km)+" km"],["Time",span(a.minutes)],["Speed",a.speed_kmh==null?"Same moment":n(a.speed_kmh)+" km/h","fast"]]) dl.append(el("dt",k),el("dd",v,c));
-    $("alerts").append(li)}
-}).catch(()=>{$("summary").textContent="The results didn't load. Refresh the page, or run the command below to see them."});
-
-// Contour lines that pinch in towards the ticket
-function waves(){const c=$("waves"),w=c.clientWidth,h=c.clientHeight,s=Math.min(devicePixelRatio||1,2),x=c.getContext("2d");
-  c.width=w*s;c.height=h*s;x.scale(s,s);x.strokeStyle="#8fbfa9";x.lineWidth=.8;
-  const mid=170,edge=Math.max(0,w/2-150),L=34;
-  for(const dir of [0,1]) for(let i=0;i<L;i++){const t=i/(L-1)*2-1,y0=mid+t*h*.95,y1=mid+t*46;
-    x.globalAlpha=.35+.5*(1-Math.abs(t));x.beginPath();
-    for(let k=0;k<=60;k++){const u=k/60,e=u*u*u*(u*(6*u-15)+10),px=u*edge,py=y0+(y1-y0)*e+Math.sin(u*5+t*2.4)*13*(1-e);
-      x.lineTo(dir?w-px:px,py)}x.stroke()}}
-addEventListener("resize",waves);waves();
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
