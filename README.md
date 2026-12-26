@@ -4,7 +4,7 @@ An impossible travel detector. It flags logins that are too far apart to be the 
 
 ![The project page, showing a flagged login from New York to Tokyo](docs/cover.jpg)
 
-**[Open the live page](https://v-bajpai.github.io/impossible-travel/)** to:
+**[Open the live page](https://v-bajpai.github.io/geoguard/)** to:
 
 - watch a week of logins play out on a 3D globe
 - race a login against a plane between any two of 14 cities
