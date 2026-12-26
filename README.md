@@ -1,6 +1,6 @@
-# Impossible Travel Detector
+# GeoGuard
 
-Flags logins that are too far apart to be the same person, like New York and then Tokyo thirty minutes later.
+An impossible travel detector. It flags logins that are too far apart to be the same person, like New York and then Tokyo thirty minutes later.
 
 ![The project page, showing a flagged login from New York to Tokyo](docs/cover.jpg)
 
